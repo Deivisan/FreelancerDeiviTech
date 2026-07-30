@@ -3,1032 +3,823 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FreelancerDeiviTech - Desenvolvedor Full-Stack | Docker | Automação</title>
-    <meta name="description" content="Desenvolvedor Full-Stack especializado em Next.js, Docker, Node.js e Python. Soluções completas para web, automação e containerização. Demonstrações gratuitas disponíveis." />
-    <meta name="keywords" content="desenvolvedor full-stack, docker, next.js, node.js, python, automação, web development, feira de santana" />
+    <title>DeiviTech — Freelancer | Full-Stack & DevOps</title>
+    <meta name="description" content="Desenvolvedor Full-Stack especializado em web, Docker, Caddy, automação, Linux e consultoria técnica. Projetos reais, demonstrações gratuitas e atendimento profissional." />
+    <meta name="keywords" content="freelancer, full-stack, docker, caddy, linux, automação, desenvolvimento web, devops, deploy, feira de santana, deivitech" />
     <meta name="author" content="Deivison Santana - DeiviTech" />
-    
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="FreelancerDeiviTech - Soluções Full-Stack" />
-    <meta property="og:description" content="Desenvolvimento web, automação e containerização Docker. Projetos reais, demonstrações gratuitas." />
+    <meta property="og:title" content="DeiviTech — Freelancer Dev & DevOps" />
+    <meta property="og:description" content="Soluções completas: desenvolvimento web, automação, Docker/Caddy, Linux e suporte técnico." />
     <meta property="og:url" content="https://deivisan.github.io/FreelancerDeiviTech/" />
-    
-    <link
-      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-    />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
-      .hero-bg {
-        background: linear-gradient(
-          135deg,
-          #1e40af 0%,
-          #3b82f6 50%,
-          #06b6d4 100%
-        );
+      :root {
+        --bg: #0b0f19;
+        --bg-2: #0f172a;
+        --bg-3: #111827;
+        --card: #0f172a;
+        --card-2: #111827;
+        --border: #1f2937;
+        --text: #e5e7eb;
+        --text-2: #9ca3af;
+        --accent: #22d3ee;
+        --accent-2: #34d399;
+        --accent-3: #a78bfa;
+        --accent-wa: #16a34a;
+        --accent-wa-2: #15803d;
+        --shadow: 0 20px 40px -16px rgba(0,0,0,.4);
       }
-      .service-card {
-        transition: all 0.3s ease;
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background:
+          radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.18), transparent),
+          radial-gradient(900px 500px at -10% 10%, rgba(167,139,250,.12), transparent),
+          var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        border-bottom: 1px solid var(--border);
+        background: rgba(11,15,25,.6);
+      }
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 14px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      }
+      .nav-links {
+        display: flex;
+        gap: 18px;
+      }
+      .nav-links a {
+        color: var(--text-2);
+        font-weight: 500;
+        font-size: 14px;
+        transition: color .2s;
+      }
+      .nav-links a:hover { color: #fff; }
+
+      /* Layout */
+      .container { max-width: 1100px; padding: 0 22px; margin: 0 auto; }
+
+      /* Hero */
+      .hero {
+        padding: 90px 0 80px;
         position: relative;
-        overflow: hidden;
       }
-      .service-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 40px;
+        align-items: center;
       }
-      .gradient-text {
-        background: linear-gradient(45deg, #3b82f6, #06b6d4, #10b981);
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; }
+      }
+      .hero h1 {
+        font-size: clamp(34px, 5.4vw, 64px);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        margin: 18px 0 14px;
+      }
+      .accent-text {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
       }
-      .floating {
-        animation: floating 3s ease-in-out infinite;
+      .hero p {
+        color: var(--text-2);
+        font-size: 18px;
+        max-width: 560px;
       }
-      @keyframes floating {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
       }
-            /* CSS da calculadora removido (feature descontinuada) */
-      .price-tag {
-        background: linear-gradient(45deg, #10b981, #059669);
-        animation: pulse 2s infinite;
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.04);
+        border: 1px solid var(--border);
+        color: var(--text-2);
+        font-size: 13px;
       }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.8;
-        }
+      .chip i { font-size: 12px; opacity: .8; }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
       }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #022c22;
+      }
+      .btn-ghost {
+        background: rgba(255,255,255,.06);
+        border-color: var(--border);
+        color: #fff;
+      }
+      .btn-wa {
+        background: linear-gradient(135deg, var(--accent-wa), var(--accent-wa-2));
+        color: white;
+      }
+
+      /* hero-card */
+      .hero-card {
+        background: linear-gradient(160deg, rgba(17,24,39,.8), rgba(15,23,42,.6));
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+      .hero-stack-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .stack-block {
+        background: rgba(255,255,255,.04);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .stack-block h4 {
+        margin: 6px 0 6px;
+        font-size: 13px;
+        color: var(--text);
+        font-weight: 700;
+      }
+      .stack-block p {
+        margin: 0;
+        color: var(--text-2);
+        font-size: 12px;
+      }
+      .stack-block .icon {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: rgba(34,211,238,.12);
+        border: 1px solid rgba(34,211,238,.25);
+        color: var(--accent);
+        font-size: 13px;
+      }
+
+      /* Seções */
+      .section { padding: 76px 0; }
+      .section-title {
+        font-size: clamp(26px, 3.4vw, 38px);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        margin-bottom: 10px;
+      }
+      .section-sub {
+        color: var(--text-2);
+        max-width: 680px;
+        font-size: 16px;
+      }
+
+      /* Services */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+      @media (max-width: 980px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 680px) { .services-grid { grid-template-columns: 1fr; } }
+      .card {
+        background: linear-gradient(160deg, rgba(17,24,39,.7), rgba(15,23,42,.5));
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 22px;
+        transition: transform .25s ease, border-color .25s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255,255,255,.18);
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .card-head .badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255,255,255,.08);
+        background: rgba(255,255,255,.04);
+        color: var(--text);
+        font-size: 16px;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .card p {
+        color: var(--text-2);
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      .checks {
+        margin-top: 12px;
+        display: grid;
+        gap: 8px;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #cbd5e1;
+        font-size: 13px;
+      }
+      .check::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        box-shadow: 0 0 0 3px rgba(34,211,238,.08);
+      }
+
+      /* Projects */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+      @media (max-width: 980px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 680px) { .projects-grid { grid-template-columns: 1fr; } }
+      .project-card {
+        background: linear-gradient(160deg, rgba(17,24,39,.7), rgba(15,23,42,.5));
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: transform .25s ease, border-color .25s ease;
+      }
+      .project-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255,255,255,.18);
+      }
+      .project-thumb {
+        height: 120px;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        color: white;
+      }
+      .project-body { padding: 18px; }
+      .project-body h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+      .project-body p { margin: 0; color: var(--text-2); font-size: 13px; }
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--accent);
+      }
+
+      /* Demo / CTA */
+      .demo-strip {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 16px;
+      }
+      @media (max-width: 680px) { .demo-strip { grid-template-columns: 1fr; } }
+      .demo-item {
+        background: rgba(0,0,0,.25);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        text-align: center;
+      }
+      .demo-item i { color: var(--accent); margin-bottom: 8px; font-size: 22px; }
+      .demo-item h4 { margin: 6px 0 6px; font-size: 15px; font-weight: 700; }
+      .demo-item p { margin: 0; color: var(--text-2); font-size: 13px; }
+
+      /* Contact */
+      .contact-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 16px;
+      }
+      @media (max-width: 680px) { .contact-grid { grid-template-columns: 1fr; } }
+      .contact-card {
+        display: block;
+        padding: 26px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,.08);
+        text-align: center;
+        transition: transform .25s ease, border-color .25s ease;
+      }
+      .contact-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.2); }
+      .contact-card i { font-size: 28px; margin-bottom: 12px; }
+      .contact-card strong { display: block; font-weight: 800; margin-top: 6px; }
+      .contact-card span { color: var(--text-2); font-size: 13px; }
+
+      .guarantees {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 16px;
+      }
+      @media (max-width: 680px) { .guarantees { grid-template-columns: 1fr; } }
+      .guarantee {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(255,255,255,.04);
+        border: 1px solid var(--border);
+      }
+      .guarantee i { color: var(--accent-2); }
+      .guarantee span { font-size: 14px; font-weight: 600; color: #cbd5e1; }
+
+      /* Footer */
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 38px 0;
+        color: var(--text-2);
+        font-size: 13px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: center;
+      }
+      @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
+      .footer-socials a {
+        color: var(--text-2);
+        margin-left: 14px;
+        font-size: 16px;
+        transition: color .2s;
+      }
+      .footer-socials a:hover { color: #fff; }
+
+      /* glow divider */
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(34,211,238,.25), transparent);
+        opacity: .6;
+      }
+
+      /* extra utilities */
+      .label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(34,211,238,.08);
+        border: 1px solid rgba(34,211,238,.2);
+        color: #a5f3fc;
+        font-weight: 700;
+        font-size: 12px;
+        margin-bottom: 14px;
+      }
+      .section-alt { background: #0c1222; }
     </style>
   </head>
-  <body class="bg-gray-900 text-white">
-    <!-- Header -->
-    <header class="hero-bg py-20 relative overflow-hidden">
-      <div class="absolute inset-0 bg-black opacity-20"></div>
-      <div class="container mx-auto px-6 relative z-10">
-        <div class="text-center">
-          <div class="floating">
-            <i class="fas fa-rocket text-6xl text-white mb-6"></i>
-          </div>
-          <h1 class="text-5xl font-bold mb-4">
-            <span class="text-white">Freelancer</span>
-            <span class="gradient-text">DeiviTech</span>
-          </h1>
-          <p class="text-2xl mb-8 opacity-90">
-            Desenvolvedor Full-Stack • Docker • Next.js • Python • Node.js
-          </p>
-          <p class="text-lg mb-8 opacity-75 max-w-2xl mx-auto">
-            Soluções tecnológicas completas: desenvolvimento web moderno, automação inteligente, 
-            containerização Docker e consultoria técnica. <strong>Demonstrações gratuitas disponíveis!</strong>
-          </p>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="/" aria-label="DeiviTech inicial">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>DeiviTech</span>
+        </a>
+        <div class="nav-links">
+          <a href="#servicos">Serviços</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#demo">Demo</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+    </nav>
 
-          <div class="flex flex-wrap justify-center gap-4">
-            <a
-              href="#servicos"
-              class="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-all"
-            >
-              <i class="fas fa-briefcase mr-2"></i>Ver Serviços
-            </a>
-            <a
-              href="#contato"
-              class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-blue-600 transition-all"
-            >
-              <i class="fas fa-comments mr-2"></i>Solicitar Orçamento
-            </a>
-            <a
-              href="https://wa.me/5575981231019?text=Olá! Vi seu portfolio FreelancerDeiviTech e gostaria de um orçamento."
-              target="_blank"
-              class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-bold transition-all"
-            >
-              <i class="fab fa-whatsapp mr-2"></i>Contato Direto
-            </a>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="label">
+              <span>Freelancer Dev &amp; DevOps</span>
+            </div>
+            <h1>
+              Soluções prontas para
+              <span class="accent-text">produto real</span>.
+            </h1>
+            <p>
+              Full-Stack focado em entrega: automação, Docker/Caddy, Linux,
+              deploy profissional e atendimento consultivo — sem firula,
+              sem promessa vazada.
+            </p>
+            <div class="chips">
+              <span class="chip"><i class="fab fa-docker"></i>docker</span>
+              <span class="chip"><i class="fas fa-boxes-stacked"></i>caddy</span>
+              <span class="chip"><i class="fab fa-linux"></i>linux</span>
+              <span class="chip"><i class="fas fa-network-wired"></i>ci/cd</span>
+              <span class="chip"><i class="fas fa-robot"></i>automacao</span>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#servicos">
+                <i class="fas fa-briefcase"></i> serviços
+              </a>
+              <a class="btn btn-wa" href="https://wa.me/5575981231019?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento.">
+                <i class="fab fa-whatsapp"></i> or&ccedil;amento
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/Deivisan" target="_blank" rel="noopener">
+                <i class="fab fa-github"></i> github
+              </a>
+            </div>
           </div>
+          <aside class="hero-card" aria-label="stack resumida">
+            <div class="hero-stack-grid">
+              <div class="stack-block">
+                <div class="icon"><i class="fas fa-layer-group"></i></div>
+                <h4>web</h4>
+                <p>next.js / react / tailwind</p>
+              </div>
+              <div class="stack-block">
+                <div class="icon"><i class="fab fa-node-js"></i></div>
+                <h4>backend</h4>
+                <p>node / express / prisma</p>
+              </div>
+              <div class="stack-block">
+                <div class="icon"><i class="fab fa-python"></i></div>
+                <h4>automacao</h4>
+                <p>python / scraping / bots</p>
+              </div>
+              <div class="stack-block">
+                <div class="icon"><i class="fas fa-server"></i></div>
+                <h4>devops</h4>
+                <p>caddy / docker / cloud</p>
+              </div>
+            </div>
+            <div style="margin-top:14px; padding: 12px 14px; border-radius: 14px; background: rgba(52,211,153,.06); border: 1px solid rgba(52,211,153,.15);">
+              <p style="margin: 0; font-size: 13px; color: #a7f3d0;">
+                <strong style="color:#ecfdf5;">modo atual:</strong>
+                <strong>caddyfirst + docker-first.</strong>
+                código execut&aacute;vel, deploy r&aacute;pido e est&aacute;tico via pages.
+              </p>
+            </div>
+          </aside>
         </div>
       </div>
     </header>
 
-    <!-- Services Section -->
-    <section id="servicos" class="py-16">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12">
-          <span class="gradient-text">Serviços Profissionais</span>
-        </h2>
+    <main>
+      <section id="servicos" class="section">
+        <div class="container">
+          <h2 class="section-title">Servi&ccedil;os profissionais</h2>
+          <p class="section-sub">
+            atua&ccedil;&atilde;o pr&aacute;tica, com prioridade em entrega e
+            infraestrutura limpa.
+          </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Desenvolvimento Web -->
-          <div class="service-card bg-gray-800 p-8 rounded-xl">
-            <div class="text-center">
-              <i class="fas fa-globe text-4xl text-blue-400 mb-4"></i>
-              <h3 class="text-2xl font-bold mb-4">Desenvolvimento Web</h3>
-              <div
-                class="price-tag text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block"
-              >
-                Valores sob consulta
+          <div class="services-grid">
+            <article class="card">
+              <div class="card-head">
+                <div class="badge"><i class="fas fa-globe"></i></div>
+                <h3>desenvolvimento web</h3>
               </div>
-              <p class="text-gray-300 mb-6">
-                Sites modernos, responsivos e otimizados para todos os
-                dispositivos.
-              </p>
+              <p>sites, sistemas web e interfaces modernas. entrega direta, responsivas e prontas para produção.</p>
+              <div class="checks">
+                <div class="check">landing pages</div>
+                <div class="check">sites institucionais</div>
+                <div class="check">projetos com dados</div>
+                <div class="check">hospedagem e deploy</div>
+              </div>
+            </article>
 
-              <div class="space-y-3 text-left">
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Landing Pages</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Sites Institucionais</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>E-commerce Completo</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Sistemas Web Personalizados</span>
-                </div>
+            <article class="card">
+              <div class="card-head">
+                <div class="badge"><i class="fab fa-python"></i></div>
+                <h3>automa&ccedil;&atilde;o</h3>
               </div>
-            </div>
-          </div>
+              <p>scripts pr&aacute;ticos para extra&ccedil;&atilde;o de dados, integra&ccedil;&otilde;es e tarefas repetitivas.</p>
+              <div class="checks">
+                <div class="check">web scraping</div>
+                <div class="check">relatorios automatizados</div>
+                <div class="check">integração com apis</div>
+                <div class="check">bots e fluxos locais</div>
+              </div>
+            </article>
 
-          <!-- Automação Python -->
-          <div class="service-card bg-gray-800 p-8 rounded-xl">
-            <div class="text-center">
-              <i class="fab fa-python text-4xl text-yellow-400 mb-4"></i>
-              <h3 class="text-2xl font-bold mb-4">Automação Python</h3>
-              <div
-                class="price-tag text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block"
-              >
-                Projeto sob medida
+            <article class="card">
+              <div class="card-head">
+                <div class="badge"><i class="fas fa-boxes-stacked"></i></div>
+                <h3>docker & caddy</h3>
               </div>
-              <p class="text-gray-300 mb-6">
-                Scripts personalizados para automatizar tarefas e processos
-                empresariais.
-              </p>
+              <p>ambiente reprodut&iacute;vel, proxy reverso seguro e deploy equivalente entre local e produ&ccedil;&atilde;o.</p>
+              <div class="checks">
+                <div class="check">dockerfile otimizado</div>
+                <div class="check">compose multi-serviço</div>
+                <div class="check">caddy + https</div>
+                <div class="check">ci/cd pr&aacute;tico</div>
+              </div>
+            </article>
 
-              <div class="space-y-3 text-left">
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Organização Automática de Arquivos</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Web Scraping e Extração de Dados</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Relatórios e Análises Automatizadas</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Integração de APIs e Sistemas</span>
-                </div>
+            <article class="card">
+              <div class="card-head">
+                <div class="badge"><i class="fas fa-helmet-safety"></i></div>
+                <h3>linux & infra</h3>
               </div>
-            </div>
-          </div>
+              <p>arquitetura simples e est&aacute;vel: servidor, atualiza&ccedil;&otilde;es, firewall e rotinas de manuten&ccedil;&atilde;o.</p>
+              <div class="checks">
+                <div class="check">configura&ccedil;&atilde;o de servidor</div>
+                <div class="check">backup e restore</div>
+                <div class="check">proxy e dom&iacute;nio</div>
+                <div class="check">suporte t&eacute;cnico remoto</div>
+              </div>
+            </article>
 
-          <!-- Docker & DevOps -->
-          <div class="service-card bg-gray-800 p-8 rounded-xl">
-            <div class="text-center">
-              <i class="fab fa-docker text-4xl text-blue-400 mb-4"></i>
-              <h3 class="text-2xl font-bold mb-4">Docker & DevOps</h3>
-              <div
-                class="price-tag text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block"
-              >
-                Expertise comprovada
+            <article class="card">
+              <div class="card-head">
+                <div class="badge"><i class="fas fa-users"></i></div>
+                <h3>consultoria tech</h3>
               </div>
-              <p class="text-gray-300 mb-6">
-                Containerização, orquestração e deploy profissional de aplicações.
-              </p>
+              <p>orienta&ccedil;&atilde;o direta para escolha de stack, arquitetura e planejamento de execu&ccedil;&atilde;o.</p>
+              <div class="checks">
+                <div class="check">revis&atilde;o de c&oacute;digo</div>
+                <div class="check">escolha de stack</div>
+                <div class="check">migracao/melhoria</div>
+                <div class="check">documentacao</div>
+              </div>
+            </article>
 
-              <div class="space-y-3 text-left">
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Containerização com Docker</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Docker Compose Multi-Container</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>CI/CD com GitHub Actions</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Deploy em VPS/Cloud</span>
-                </div>
+            <article class="card">
+              <div class="card-head">
+                <div class="badge"><i class="fas fa-graduation-cap"></i></div>
+                <h3>treinamento</h3>
               </div>
-            </div>
-          </div>
-
-          <!-- Formatação & Hardware -->
-          <div class="service-card bg-gray-800 p-8 rounded-xl">
-            <div class="text-center">
-              <i class="fas fa-desktop text-4xl text-green-400 mb-4"></i>
-              <h3 class="text-2xl font-bold mb-4">Manutenção & Suporte</h3>
-              <div
-                class="price-tag text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block"
-              >
-                Valores acessíveis
+              <p>capacita&ccedil;&atilde;o pr&aacute;tica em linux, docker, golang, caddy e automa&ccedil;&atilde;o para pequenos grupos.</p>
+              <div class="checks">
+                <div class="check">docker pr&aacute;tico</div>
+                <div class="check">linux para devs</div>
+                <div class="check">scripts r&aacute;pidos</div>
+                <div class="check">material direto</div>
               </div>
-              <p class="text-gray-300 mb-6">
-                Manutenção, formatação e otimização de computadores e notebooks.
-              </p>
-
-              <div class="space-y-3 text-left">
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Formatação e Instalação de SO</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Configuração de Programas</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Limpeza e Manutenção Preventiva</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Upgrade de Hardware</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Consultoria Tech -->
-          <div class="service-card bg-gray-800 p-8 rounded-xl">
-            <div class="text-center">
-              <i class="fas fa-users text-4xl text-purple-400 mb-4"></i>
-              <h3 class="text-2xl font-bold mb-4">Consultoria Tech</h3>
-              <div
-                class="price-tag text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block"
-              >
-                Atendimento personalizado
-              </div>
-              <p class="text-gray-300 mb-6">
-                Orientação estratégica em tecnologia e transformação digital.
-              </p>
-
-              <div class="space-y-3 text-left">
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Análise de Necessidades</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Planejamento de Projetos</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Escolha de Tecnologias</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Estratégia Digital</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Suporte Técnico -->
-          <div class="service-card bg-gray-800 p-8 rounded-xl">
-            <div class="text-center">
-              <i class="fas fa-tools text-4xl text-orange-400 mb-4"></i>
-              <h3 class="text-2xl font-bold mb-4">Suporte Técnico</h3>
-              <div
-                class="price-tag text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block"
-              >
-                Consulte via WhatsApp
-              </div>
-              <p class="text-gray-300 mb-6">
-                Assistência técnica remota e presencial para resolver problemas.
-              </p>
-
-              <div class="space-y-3 text-left">
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Suporte Remoto</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Visita Técnica (Uber Entregas)</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Diagnóstico Completo</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Garantia 30 dias</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Treinamentos -->
-          <div class="service-card bg-gray-800 p-8 rounded-xl">
-            <div class="text-center">
-              <i class="fas fa-graduation-cap text-4xl text-pink-400 mb-4"></i>
-              <h3 class="text-2xl font-bold mb-4">Treinamentos</h3>
-              <div
-                class="price-tag text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block"
-              >
-                Turmas personalizadas
-              </div>
-              <p class="text-gray-300 mb-6">
-                Capacitação personalizada em tecnologia e ferramentas digitais.
-              </p>
-
-              <div class="space-y-3 text-left">
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Informática Básica</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Ferramentas e Plataformas Online</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Programação para Iniciantes</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-check text-green-400 mr-3"></i>
-                  <span>Material Incluso</span>
-                </div>
-              </div>
-            </div>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Seção removida: calculadora de preços (cringe, não representa o modelo de negócio) -->
+      <div class="divider"></div>
 
-    <!-- Portfolio Highlights -->
-    <section class="py-16 bg-gray-800">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-4">
-          <span class="gradient-text">Projetos Realizados</span>
-        </h2>
-        <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
-          Projetos reais e funcionais demonstrando expertise em Full-Stack, Docker e Automação
-        </p>
-
-        <!-- Flagship Project - EventosFSA -->
-        <div class="bg-gradient-to-r from-blue-900 to-purple-900 rounded-xl p-8 mb-12">
-          <div class="flex items-center mb-4">
-            <span class="bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-bold mr-3">
-              🏆 PROJETO DESTAQUE
-            </span>
-            <span class="text-gray-300">Full-Stack + Docker</span>
-          </div>
-          <h3 class="text-3xl font-bold mb-4">🎵 EventosFSA - Plataforma Completa de Eventos</h3>
-          <p class="text-gray-300 mb-6 text-lg">
-            Sistema completo para gestão de eventos em Feira de Santana. Demonstra domínio de 
-            Next.js, Node.js, Docker, Prisma e mais.
+      <section id="projetos" class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">Projetos &amp; contribui&ccedil;&otilde;es</h2>
+          <p class="section-sub">
+            alguns materiais &uacute;teis que refletem a forma de trabalhar:
+            c&oacute;digo aberto, infra simples e foco em resultado.
           </p>
-          
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div class="bg-black bg-opacity-30 p-4 rounded-lg">
-              <i class="fas fa-code text-blue-400 text-2xl mb-2"></i>
-              <h4 class="font-bold mb-1">Frontend Moderno</h4>
-              <p class="text-sm text-gray-400">Next.js 14 + TypeScript + Tailwind CSS</p>
-            </div>
-            <div class="bg-black bg-opacity-30 p-4 rounded-lg">
-              <i class="fas fa-server text-green-400 text-2xl mb-2"></i>
-              <h4 class="font-bold mb-1">Backend Robusto</h4>
-              <p class="text-sm text-gray-400">Node.js + Express + Prisma ORM</p>
-            </div>
-            <div class="bg-black bg-opacity-30 p-4 rounded-lg">
-              <i class="fab fa-docker text-blue-400 text-2xl mb-2"></i>
-              <h4 class="font-bold mb-1">Containerizado</h4>
-              <p class="text-sm text-gray-400">Docker Compose Multi-Container</p>
-            </div>
-          </div>
 
-          <div class="flex flex-wrap gap-4">
-            <a
-              href="https://deivisan.github.io/Eventos-FSA/"
-              target="_blank"
-              class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold transition-all"
-            >
-              <i class="fas fa-external-link-alt mr-2"></i>Ver Demo ao Vivo
+          <div class="projects-grid">
+            <a class="project-card" href="https://github.com/Deivisan/deivitech-formatacao" target="_blank" rel="noopener">
+              <div class="project-thumb" style="background: linear-gradient(135deg,#0ea5e9,#6366f1);">
+                <i class="fas fa-desktop"></i>
+              </div>
+              <div class="project-body">
+                <h3>deivitech formata&ccedil;&atilde;o</h3>
+                <p>site de servi&ccedil;os com hosting simples e foco em convers&atilde;o.</p>
+                <span class="project-link">ver reposit&oacute;rio <i class="fas fa-arrow-right"></i></span>
+              </div>
             </a>
-            <a
-              href="https://github.com/Deivisan/Eventos-FSA"
-              target="_blank"
-              class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-bold transition-all"
-            >
-              <i class="fab fa-github mr-2"></i>Ver Código
+
+            <a class="project-card" href="https://github.com/Deivisan/automation-scripts" target="_blank" rel="noopener">
+              <div class="project-thumb" style="background: linear-gradient(135deg,#f59e0b,#d97706);">
+                <i class="fas fa-robot"></i>
+              </div>
+              <div class="project-body">
+                <h3>automation scripts</h3>
+                <p>scripts r&aacute;pidos para extra&ccedil;&atilde;o, relat&oacute;rios e automa&ccedil;&atilde;o.</p>
+                <span class="project-link">ver reposit&oacute;rio <i class="fas fa-arrow-right"></i></span>
+              </div>
             </a>
-            <a
-              href="https://github.com/Deivisan/Eventos-FSA/blob/main/README-Docker.md"
-              target="_blank"
-              class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-bold transition-all"
-            >
-              <i class="fab fa-docker mr-2"></i>Ver Setup Docker
+
+            <a class="project-card" href="https://github.com/Deivisan/MoonstoneDocker" target="_blank" rel="noopener">
+              <div class="project-thumb" style="background: linear-gradient(135deg,#22c55e,#0ea5e9);">
+                <i class="fab fa-docker"></i>
+              </div>
+              <div class="project-body">
+                <h3>moonstone docker</h3>
+                <p>pr&aacute;tica de containeriza&ccedil;&atilde;o e deploy port&aacute;til.</p>
+                <span class="project-link">ver reposit&oacute;rio <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+
+            <a class="project-card" href="https://deivisan.github.io/" target="_blank" rel="noopener">
+              <div class="project-thumb" style="background: linear-gradient(135deg,#a78bfa,#ec4899);">
+                <i class="fas fa-cube"></i>
+              </div>
+              <div class="project-body">
+                <h3>hub deivi.tech</h3>
+                <p>hub central com stack real, dispositivos e provedores de ia.</p>
+                <span class="project-link">abrir hub <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+
+            <a class="project-card" href="https://github.com/Deivisan" target="_blank" rel="noopener">
+              <div class="project-thumb" style="background: linear-gradient(135deg,#10b981,#6366f1);">
+                <i class="fab fa-github"></i>
+              </div>
+              <div class="project-body">
+                <h3>github</h3>
+                <p>reposit&oacute;rios p&uacute;blicos, projetos e experimentos.</p>
+                <span class="project-link">acessar <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+
+            <a class="project-card" href="https://deivisan.github.io/DeiviTech-Filantropia/" target="_blank" rel="noopener">
+              <div class="project-thumb" style="background: linear-gradient(135deg,#16a34a,#15803d);">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div class="project-body">
+                <h3>filantropia</h3>
+                <p>projetos sociais com prop&oacute;sito pr&aacute;tico.</p>
+                <span class="project-link">abrir <i class="fas fa-arrow-right"></i></span>
+              </div>
             </a>
           </div>
         </div>
+      </section>
 
-        <!-- Other Projects Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div
-            class="bg-gray-800 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all"
-          >
-            <div
-              class="h-48 bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center"
-            >
-              <i class="fas fa-desktop text-6xl text-white"></i>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">DeiviTech Formatação</h3>
-              <p class="text-gray-300 mb-4">
-                Site completo com carrinho inteligente, análise IA e 5 páginas
-                funcionais.
-              </p>
-              <a
-                href="https://deivisan.github.io/DeiviTech-Formatacao/"
-                target="_blank"
-                class="text-blue-400 hover:text-blue-300"
-              >
-                Ver Projeto <i class="fas fa-external-link-alt ml-1"></i>
-              </a>
-            </div>
-          </div>
+      <div class="divider"></div>
 
-          <div
-            class="bg-gray-800 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all"
-          >
-            <div
-              class="h-48 bg-gradient-to-r from-green-500 to-blue-600 flex items-center justify-center"
-            >
-              <i class="fas fa-laptop text-6xl text-white"></i>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">Configurador Notebook</h3>
-              <p class="text-gray-300 mb-4">
-                Sistema interativo com calculadora de preços e configurações
-                dinâmicas.
-              </p>
-              <a
-                href="https://deivisan.github.io/DeiviTech-Monte-Seu-Notebook/"
-                target="_blank"
-                class="text-blue-400 hover:text-blue-300"
-              >
-                Ver Projeto <i class="fas fa-external-link-alt ml-1"></i>
-              </a>
-            </div>
-          </div>
-
-          <div
-            class="bg-gray-800 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all"
-          >
-            <div
-              class="h-48 bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center"
-            >
-              <i class="fas fa-robot text-6xl text-white"></i>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">Automações Python</h3>
-              <p class="text-gray-300 mb-4">
-                Scripts personalizados para organização, relatórios e web
-                scraping.
-              </p>
-              <a
-                href="https://github.com/deivisan/automation-scripts"
-                target="_blank"
-                class="text-blue-400 hover:text-blue-300"
-              >
-                Ver Repositório <i class="fas fa-external-link-alt ml-1"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Free Demonstrations Section -->
-    <section class="py-16 bg-gradient-to-r from-green-900 to-blue-900">
-      <div class="container mx-auto px-6">
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-4xl font-bold mb-4">
-            <span class="text-white">🎁 Demonstrações Gratuitas</span>
-          </h2>
-          <p class="text-xl text-gray-200 mb-8">
-            Veja o que posso fazer pela sua empresa <strong>sem compromisso!</strong>
+      <section id="demo" class="section">
+        <div class="container">
+          <h2 class="section-title">demonstra&ccedil;&otilde;es gratuitas</h2>
+          <p class="section-sub">
+            prova de conceito sem compromisso: rapidez, transpar&ecirc;ncia e
+            material us&aacute;vel antes de decidir.
           </p>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="bg-black bg-opacity-40 p-6 rounded-xl">
-              <i class="fas fa-laptop-code text-4xl text-blue-400 mb-3"></i>
-              <h3 class="text-xl font-bold mb-2">Protótipo Web</h3>
-              <p class="text-gray-300 text-sm">Landing page ou sistema simples funcionando</p>
+          <div class="demo-strip">
+            <div class="demo-item">
+              <i class="fas fa-laptop-code"></i>
+              <h4>web</h4>
+              <p>protótipo funcional de landing page ou sisteminha.</p>
             </div>
-            <div class="bg-black bg-opacity-40 p-6 rounded-xl">
-              <i class="fas fa-robot text-4xl text-yellow-400 mb-3"></i>
-              <h3 class="text-xl font-bold mb-2">Automação Demo</h3>
-              <p class="text-gray-300 text-sm">Script que automatiza uma tarefa sua</p>
+            <div class="demo-item">
+              <i class="fas fa-robot"></i>
+              <h4>automacao</h4>
+              <p>script pequeno com efeito real no seu fluxo.</p>
             </div>
-            <div class="bg-black bg-opacity-40 p-6 rounded-xl">
-              <i class="fab fa-docker text-4xl text-blue-400 mb-3"></i>
-              <h3 class="text-xl font-bold mb-2">Setup Docker</h3>
-              <p class="text-gray-300 text-sm">Containerização de uma aplicação</p>
+            <div class="demo-item">
+              <i class="fas fa-server"></i>
+              <h4>deploy</h4>
+              <p>setup docker + caddy rodando antes da sua pr&oacute;xima reuni&atilde;o.</p>
             </div>
           </div>
-
-          <a
-            href="https://wa.me/5575981231019?text=Olá! Gostaria de agendar uma demonstração gratuita"
-            target="_blank"
-            class="inline-block bg-green-500 hover:bg-green-600 text-white text-lg px-8 py-4 rounded-lg font-bold transition-all"
-          >
-            <i class="fab fa-whatsapp mr-2"></i>Agendar Demonstração Gratuita
+          <a class="btn btn-wa" style="margin-top:22px;" href="https://wa.me/5575981231019?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20gratuita.">
+            <i class="fab fa-whatsapp"></i> agendar demonstra&ccedil;&atilde;o
           </a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- All Repositories Section -->
-    <section class="py-16">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-4">
-          <span class="gradient-text">Todos os Meus Repositórios</span>
-        </h2>
-        <p class="text-center text-gray-400 mb-12">
-          13+ projetos públicos no GitHub. Código aberto e documentado.
-        </p>
+      <div class="divider"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Main Projects -->
-          <a href="https://github.com/Deivisan/Eventos-FSA" target="_blank" 
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <i class="fas fa-star text-yellow-500 mb-2"></i>
-            <h3 class="font-bold mb-2">EventosFSA</h3>
-            <p class="text-sm text-gray-400">Plataforma Full-Stack com Docker</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/DeiviTech-Formatacao" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">DeiviTech Formatação</h3>
-            <p class="text-sm text-gray-400">Site 5 páginas com IA</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/DeiviTech-Monte-Seu-Notebook" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">Monte Seu Notebook</h3>
-            <p class="text-sm text-gray-400">Configurador Next.js</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/automation-scripts" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">Automation Scripts</h3>
-            <p class="text-sm text-gray-400">Coleção Python</p>
-          </a>
-
-          <!-- Portfolio Sites -->
-          <a href="https://github.com/Deivisan/deivisan.github.io" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">Portfolio Pessoal</h3>
-            <p class="text-sm text-gray-400">Site principal</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/deivitech" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">DeiviTech Site</h3>
-            <p class="text-sm text-gray-400">Institucional</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/Curriculo-Deivison" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">Currículo Digital</h3>
-            <p class="text-sm text-gray-400">CV interativo</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/Deivisan" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">Perfil GitHub</h3>
-            <p class="text-sm text-gray-400">README especial</p>
-          </a>
-
-          <!-- Social Projects -->
-          <a href="https://github.com/Deivisan/DeiviTech-Filantropia" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <i class="fas fa-heart text-red-500 mb-2"></i>
-            <h3 class="font-bold mb-2">Filantropia</h3>
-            <p class="text-sm text-gray-400">Projetos sociais</p>
-          </a>
-
-          <!-- Experiments -->
-          <a href="https://github.com/Deivisan/Experimentos" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">Experimentos</h3>
-            <p class="text-sm text-gray-400">Criações diversas</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/Teste-assitentevoz" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <h3 class="font-bold mb-2">Assistente de Voz</h3>
-            <p class="text-sm text-gray-400">Testes de voz</p>
-          </a>
-
-          <a href="https://github.com/Deivisan/MoonstoneDocker" target="_blank"
-             class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-all">
-            <i class="fab fa-docker text-blue-400 mb-2"></i>
-            <h3 class="font-bold mb-2">MoonstoneDocker</h3>
-            <p class="text-sm text-gray-400">Testes Docker mobile</p>
-          </a>
-
-          <!-- View All on GitHub -->
-          <a href="https://github.com/Deivisan?tab=repositories" target="_blank"
-             class="bg-gradient-to-r from-blue-600 to-purple-600 p-6 rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all flex items-center justify-center">
-            <div class="text-center">
-              <i class="fab fa-github text-4xl mb-2"></i>
-              <h3 class="font-bold">Ver Todos</h3>
-              <p class="text-sm">no GitHub</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="text-center mt-12">
-          <a href="https://github.com/Deivisan/FreelancerDeiviTech/blob/main/TECH_STACK.md" target="_blank"
-             class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition-all mr-4">
-            <i class="fas fa-code mr-2"></i>Ver Stack Completa
-          </a>
-          <a href="https://github.com/Deivisan/FreelancerDeiviTech/blob/main/EXAMPLES.md" target="_blank"
-             class="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold transition-all mr-4">
-            <i class="fas fa-lightbulb mr-2"></i>Ver Exemplos de Uso
-          </a>
-          <a href="https://github.com/Deivisan/FreelancerDeiviTech/blob/main/DOCKER_SERVICES.md" target="_blank"
-             class="inline-block bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-bold transition-all">
-            <i class="fab fa-docker mr-2"></i>Serviços Docker
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Process Section -->
-    <section class="py-16 bg-gray-800">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12">
-          <span class="gradient-text">Como Trabalhamos</span>
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div class="text-center">
-            <div
-              class="bg-blue-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <i class="fas fa-comments text-2xl text-white"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">1. Conversa Inicial</h3>
-            <p class="text-gray-300">
-              Entendemos suas necessidades e objetivos do projeto.
-            </p>
-          </div>
-
-          <div class="text-center">
-            <div
-              class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <i class="fas fa-calculator text-2xl text-white"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">2. Orçamento</h3>
-            <p class="text-gray-300">
-              Apresentamos proposta detalhada com valores transparentes.
-            </p>
-          </div>
-
-          <div class="text-center">
-            <div
-              class="bg-purple-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <i class="fas fa-code text-2xl text-white"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">3. Desenvolvimento</h3>
-            <p class="text-gray-300">
-              Criamos a solução com atualizações constantes do progresso.
-            </p>
-          </div>
-
-          <div class="text-center">
-            <div
-              class="bg-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <i class="fas fa-rocket text-2xl text-white"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">4. Entrega</h3>
-            <p class="text-gray-300">
-              Projeto finalizado com documentação e suporte incluso.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contato" class="py-16">
-      <div class="container mx-auto px-6">
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-4xl font-bold mb-8">
-            <span class="gradient-text">Pronto para começar?</span>
-          </h2>
-          <p class="text-xl text-gray-300 mb-4">
-            <strong>Desenvolvedor Full-Stack</strong> com projetos reais em produção.
+      <section id="contato" class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">vamos direto ao ponto</h2>
+          <p class="section-sub">
+            atenda por um canal que j&aacute; funciona: whatsapp, email ou
+            linkedin. sem jarg&otilde;es desnecess&aacute;rios.
           </p>
-          <p class="text-lg text-gray-400 mb-12">
-            Demonstrações gratuitas • Orçamentos personalizados • Suporte completo
-          </p>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <a
-              href="https://wa.me/5575981231019?text=Olá! Gostaria de um orçamento para desenvolvimento web."
-              target="_blank"
-              class="bg-green-500 hover:bg-green-600 p-6 rounded-xl transition-all"
-            >
-              <i class="fab fa-whatsapp text-3xl mb-3"></i>
-              <div class="font-bold">WhatsApp</div>
-              <div class="text-sm opacity-90">Resposta rápida</div>
+          <div class="contact-grid">
+            <a class="contact-card" href="https://wa.me/5575981231019?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20dev/web." style="background:#0a2e1a; border-color:#14532d;">
+              <i class="fab fa-whatsapp" style="color:#bbf7d0;"></i>
+              <strong>whatsapp</strong>
+              <span>resposta durante o dia</span>
             </a>
-
-            <a
-              href="mailto:deivilsantana@outlook.com?subject=Orçamento FreelancerDeiviTech"
-              class="bg-blue-500 hover:bg-blue-600 p-6 rounded-xl transition-all"
-            >
-              <i class="fas fa-envelope text-3xl mb-3"></i>
-              <div class="font-bold">Email</div>
-              <div class="text-sm opacity-90">Propostas detalhadas</div>
+            <a class="contact-card" href="mailto:deivilsantana@outlook.com?subject=Or%C3%A7amento%20FreelancerDeiviTech" style="background:#0c1321; border-color:#1e3a5f;">
+              <i class="fas fa-envelope" style="color:#bfdbfe;"></i>
+              <strong>email</strong>
+              <span>propostas documentadas</span>
             </a>
-
-            <a
-              href="https://linkedin.com/in/deivisonlsantana"
-              target="_blank"
-              class="bg-blue-700 hover:bg-blue-800 p-6 rounded-xl transition-all"
-            >
-              <i class="fab fa-linkedin text-3xl mb-3"></i>
-              <div class="font-bold">LinkedIn</div>
-              <div class="text-sm opacity-90">Rede profissional</div>
+            <a class="contact-card" href="https://linkedin.com/in/deivisonlsantana" target="_blank" rel="noopener" style="background:#111833; border-color:#1e2a4a;">
+              <i class="fab fa-linkedin" style="color:#c7d2fe;"></i>
+              <strong>linkedin</strong>
+              <span>caminho profissional</span>
             </a>
           </div>
 
-          <div class="bg-gray-800 p-8 rounded-xl">
-            <h3 class="text-2xl font-bold mb-4">Garantias Incluídas</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div class="flex items-center">
-                <i class="fas fa-shield-alt text-green-400 text-2xl mr-3"></i>
-                <span>Garantia 30 dias</span>
-              </div>
-              <div class="flex items-center">
-                <i class="fas fa-headset text-blue-400 text-2xl mr-3"></i>
-                <span>Suporte pós-entrega</span>
-              </div>
-              <div class="flex items-center">
-                <i class="fas fa-redo text-purple-400 text-2xl mr-3"></i>
-                <span>Revisões ilimitadas</span>
-              </div>
+          <div class="guarantees">
+            <div class="guarantee">
+              <i class="fas fa-shield-halved"></i>
+              <span>garantia de entrega coerente</span>
+            </div>
+            <div class="guarantee">
+              <i class="fas fa-headset"></i>
+              <span>suporte p&oacute;s-entrega</span>
+            </div>
+            <div class="guarantee">
+              <i class="fas fa-rotate"></i>
+              <span>ajustes diretos no c&oacute;digo</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 py-8 border-t border-gray-700">
-      <div class="container mx-auto px-6 text-center">
-        <div class="mb-6">
-          <h3 class="text-xl font-bold mb-4">FreelancerDeiviTech</h3>
-          <p class="text-gray-400 max-w-2xl mx-auto">
-            Transformando ideias em soluções digitais através de tecnologia
-            moderna, desenvolvimento eficiente e foco na satisfação do cliente.
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div style="font-weight:800; margin-bottom:6px;">DeiviTech</div>
+          <p>
+            desenvolvimento full-stack, devops e consultoria t&eacute;cnica —
+            pr&aacute;tico, direto e em produ&ccedil;&atilde;o.
+          </p>
+          <p style="margin-top:10px;">
+            parte do ecossistema
+            <a href="https://deivisan.github.io/" target="_blank" rel="noopener" style="color:#88d8f5;">deivi.tech</a>
+            e integrado ao
+            <a href="https://deivi.tech" target="_blank" rel="noopener" style="color:#88d8f5;">deivi.tech</a> hub.
           </p>
         </div>
-
-        <div class="flex justify-center space-x-6 mb-6">
-          <a
-            href="https://github.com/deivisan"
-            target="_blank"
-            class="text-gray-400 hover:text-white"
-          >
-            <i class="fab fa-github text-xl"></i>
-          </a>
-          <a
-            href="https://linkedin.com/in/deivisonlsantana"
-            target="_blank"
-            class="text-gray-400 hover:text-white"
-          >
-            <i class="fab fa-linkedin text-xl"></i>
-          </a>
-          <a
-            href="https://wa.me/5575981231019"
-            target="_blank"
-            class="text-gray-400 hover:text-white"
-          >
-            <i class="fab fa-whatsapp text-xl"></i>
-          </a>
-        </div>
-
-        <div class="text-gray-400">
-          <p>&copy; 2025 FreelancerDeiviTech. Todos os direitos reservados.</p>
-          <p class="mt-2">
-            Feito com ❤️ e muito ☕ •
-            <a href="https://deivisan.github.io/" class="text-blue-400 hover:text-blue-300" target="_blank"
-              >Portfolio Principal</a
-            >
-            •
-            <a
-              href="https://deivisan.github.io/DeiviTech-Filantropia/"
-              class="text-green-400 hover:text-green-300"
-              target="_blank"
-              >Projetos Gratuitos</a
-            >
-          </p>
+        <div class="footer-socials">
+          <a href="https://github.com/Deivisan" target="_blank" rel="noopener" aria-label="github"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/deivisonlsantana" target="_blank" rel="noopener" aria-label="linkedin"><i class="fab fa-linkedin"></i></a>
+          <a href="https://wa.me/5575981231019" target="_blank" rel="noopener" aria-label="whatsapp"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
     </footer>
 
     <script>
-        servico: "",
-        tipo: "",
-        preco: 0,
-        urgente: false,
-        manutencao: false,
-        treinamento: false,
-        total: 0,
-      };
-
-      // Habilitar/desabilitar selects
-      document.querySelectorAll('input[name="servico"]').forEach((radio) => {
-        radio.addEventListener("change", function () {
-          // Desabilitar todos os selects
-          document.querySelectorAll("select").forEach((select) => {
-            select.disabled = true;
-          });
-
-          // Habilitar o select correspondente
-          if (this.checked) {
-            const selectId = this.value + "Tipo";
-            document.getElementById(selectId).disabled = false;
-          }
-        });
-      });
-
-      // Listeners para os selects
-      document.querySelectorAll("select").forEach((select) => {
-      });
-
-      // Listeners para os checkboxes
-      document
-        .querySelectorAll('input[type="checkbox"]')
-        .forEach((checkbox) => {
-        });
-
-
-        const select = document.getElementById(selectId);
-
-        if (select && !select.disabled) {
-        }
-
-        // Calcular adicionais
-          document.getElementById("manutencao").checked;
-          document.getElementById("treinamento").checked;
-
-
-        // Adicionar custos extras
-        }
-          total += 200;
-        }
-          total += 150;
-        }
-
-
-        // Atualizar interface
-        atualizarResumoOrcamento();
-      }
-
-      function atualizarResumoOrcamento() {
-        const detalhesDiv = document.getElementById("orcamento-detalhes");
-        const totalSpan = document.getElementById("total-preco");
-
-          detalhesDiv.innerHTML =
-            '<div class="text-gray-400">Selecione um serviço para ver o orçamento</div>';
-          totalSpan.textContent = "R$ 0,00";
-          return;
-        }
-
-        let html = `
-                <div class="flex justify-between">
-                      .toFixed(2)
-                      .replace(".", ",")}</span>
-                </div>
-            `;
-
-          html += `
-                    <div class="flex justify-between text-yellow-400">
-                        <span>Entrega Urgente (+30%)</span>
-                        <span>R$ ${valorUrgente
-                          .toFixed(2)
-                          .replace(".", ",")}</span>
-                    </div>
-                `;
-        }
-
-          html += `
-                    <div class="flex justify-between text-blue-400">
-                        <span>Manutenção 6 meses</span>
-                        <span>R$ 200,00</span>
-                    </div>
-                `;
-        }
-
-          html += `
-                    <div class="flex justify-between text-green-400">
-                        <span>Treinamento incluído</span>
-                        <span>R$ 150,00</span>
-                    </div>
-                `;
-        }
-
-        detalhesDiv.innerHTML = html;
-          .toFixed(2)
-          .replace(".", ",")}`;
-      }
-
-          alert("Selecione um serviço primeiro!");
-          return;
-        }
-
-        let mensagem = `Olá! Gostaria de um orçamento:\n\n`;
-          .toFixed(2)
-          .replace(".", ",")}\n`;
-
-          mensagem += `⚡ Entrega Urgente: +30%\n`;
-        }
-          mensagem += `🔧 Manutenção 6 meses: +R$ 200,00\n`;
-        }
-          mensagem += `📚 Treinamento incluído: +R$ 150,00\n`;
-        }
-
-          .toFixed(2)
-          .replace(".", ",")}\n\n`;
-        mensagem += `Quando podemos conversar sobre os detalhes?`;
-
-        const url = `https://wa.me/5575981231019?text=${encodeURIComponent(
-          mensagem
-        )}`;
-        window.open(url, "_blank");
-      }
-
-        // Resetar formulário
-        document.querySelectorAll('input[type="radio"]').forEach((radio) => {
-          radio.checked = false;
-        });
-        document
-          .querySelectorAll('input[type="checkbox"]')
-          .forEach((checkbox) => {
-            checkbox.checked = false;
-          });
-        document.querySelectorAll("select").forEach((select) => {
-          select.disabled = true;
-        });
-
-        // Resetar objeto
-          servico: "",
-          tipo: "",
-          preco: 0,
-          urgente: false,
-          manutencao: false,
-          treinamento: false,
-          total: 0,
-        };
-
-        atualizarResumoOrcamento();
-      }
-
-      // Smooth scrolling
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
+      // Smooth scrolling for internal links only.
+      document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
           e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-            });
-          }
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
     </script>
