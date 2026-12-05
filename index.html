@@ -25,9 +25,9 @@
         --border: #1f2937;
         --text: #e5e7eb;
         --text-2: #9ca3af;
-        --accent: #22d3ee;
+        --accent: #00ff88;
         --accent-2: #34d399;
-        --accent-3: #a78bfa;
+        --accent-3: #059669;
         --accent-wa: #16a34a;
         --accent-wa-2: #15803d;
         --shadow: 0 20px 40px -16px rgba(0,0,0,.4);
@@ -36,9 +36,9 @@
       html, body {
         margin: 0;
         padding: 0;
+        overflow-x: hidden;
         background:
-          radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.18), transparent),
-          radial-gradient(900px 500px at -10% 10%, rgba(167,139,250,.12), transparent),
+          radial-gradient(1200px 600px at 80% -10%, rgba(0,255,136,.14), transparent),
           var(--bg);
         color: var(--text);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
@@ -92,6 +92,11 @@
         transition: color .2s;
       }
       .nav-links a:hover { color: #fff; }
+      @media (max-width: 680px) {
+        .nav-inner { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
+        .nav-links { gap: 12px; flex-wrap: wrap; }
+        .nav-links a { font-size: 13px; }
+      }
 
       /* Layout */
       .container { max-width: 1100px; padding: 0 22px; margin: 0 auto; }
@@ -214,8 +219,8 @@
         display: grid;
         place-items: center;
         border-radius: 10px;
-        background: rgba(34,211,238,.12);
-        border: 1px solid rgba(34,211,238,.25);
+        background: rgba(0,255,136,.12);
+        border: 1px solid rgba(0,255,136,.25);
         color: var(--accent);
         font-size: 13px;
       }
@@ -299,7 +304,7 @@
         height: 14px;
         border-radius: 999px;
         background: linear-gradient(135deg, var(--accent-2), var(--accent));
-        box-shadow: 0 0 0 3px rgba(34,211,238,.08);
+        box-shadow: 0 0 0 3px rgba(0,255,136,.08);
       }
 
       /* Projects */
@@ -323,11 +328,14 @@
         border-color: rgba(255,255,255,.18);
       }
       .project-thumb {
-        height: 120px;
-        display: grid;
-        place-items: center;
-        font-size: 30px;
-        color: white;
+        height: 180px;
+        overflow: hidden;
+      }
+      .project-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
       .project-body { padding: 18px; }
       .project-body h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
@@ -426,7 +434,7 @@
       /* glow divider */
       .divider {
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(34,211,238,.25), transparent);
+        background: linear-gradient(90deg, transparent, rgba(0,255,136,.25), transparent);
         opacity: .6;
       }
 
@@ -437,9 +445,9 @@
         gap: 10px;
         padding: 8px 12px;
         border-radius: 999px;
-        background: rgba(34,211,238,.08);
-        border: 1px solid rgba(34,211,238,.2);
-        color: #a5f3fc;
+        background: rgba(0,255,136,.08);
+        border: 1px solid rgba(0,255,136,.2);
+        color: #a7f3d0;
         font-weight: 700;
         font-size: 12px;
         margin-bottom: 14px;
@@ -471,8 +479,7 @@
               <span>Freelancer Dev &amp; DevOps</span>
             </div>
             <h1>
-              Soluções prontas para
-              <span class="accent-text">produto real</span>.
+              Soluções prontas para <span class="accent-text">produto real</span>.
             </h1>
             <p>
               Full-Stack focado em entrega: automação, Docker/Caddy, Linux,
@@ -642,8 +649,8 @@
 
           <div class="projects-grid">
             <a class="project-card" href="https://github.com/Deivisan/deivitech-formatacao" target="_blank" rel="noopener">
-              <div class="project-thumb" style="background: linear-gradient(135deg,#0ea5e9,#6366f1);">
-                <i class="fas fa-desktop"></i>
+              <div class="project-thumb">
+                <img src="assets/projeto-1.jpg" alt="dashboard de e-commerce" loading="lazy">
               </div>
               <div class="project-body">
                 <h3>deivitech formata&ccedil;&atilde;o</h3>
@@ -653,8 +660,8 @@
             </a>
 
             <a class="project-card" href="https://github.com/Deivisan/automation-scripts" target="_blank" rel="noopener">
-              <div class="project-thumb" style="background: linear-gradient(135deg,#f59e0b,#d97706);">
-                <i class="fas fa-robot"></i>
+              <div class="project-thumb">
+                <img src="assets/projeto-2.jpg" alt="landing page de restaurante" loading="lazy">
               </div>
               <div class="project-body">
                 <h3>automation scripts</h3>
@@ -664,8 +671,8 @@
             </a>
 
             <a class="project-card" href="https://github.com/Deivisan/MoonstoneDocker" target="_blank" rel="noopener">
-              <div class="project-thumb" style="background: linear-gradient(135deg,#22c55e,#0ea5e9);">
-                <i class="fab fa-docker"></i>
+              <div class="project-thumb">
+                <img src="assets/projeto-3.jpg" alt="painel devops com pipeline e terminal" loading="lazy">
               </div>
               <div class="project-body">
                 <h3>moonstone docker</h3>
@@ -674,9 +681,9 @@
               </div>
             </a>
 
-            <a class="project-card" href="https://deivisan.github.io/" target="_blank" rel="noopener">
-              <div class="project-thumb" style="background: linear-gradient(135deg,#a78bfa,#ec4899);">
-                <i class="fas fa-cube"></i>
+            <a class="project-card" href="https://deivi.tech" target="_blank" rel="noopener">
+              <div class="project-thumb">
+                <img src="assets/projeto-4.jpg" alt="site de consultoria" loading="lazy">
               </div>
               <div class="project-body">
                 <h3>hub deivi.tech</h3>
@@ -686,8 +693,8 @@
             </a>
 
             <a class="project-card" href="https://github.com/Deivisan" target="_blank" rel="noopener">
-              <div class="project-thumb" style="background: linear-gradient(135deg,#10b981,#6366f1);">
-                <i class="fab fa-github"></i>
+              <div class="project-thumb">
+                <img src="assets/projeto-5.jpg" alt="app de delivery no celular" loading="lazy">
               </div>
               <div class="project-body">
                 <h3>github</h3>
@@ -697,8 +704,8 @@
             </a>
 
             <a class="project-card" href="https://deivisan.github.io/DeiviTech-Filantropia/" target="_blank" rel="noopener">
-              <div class="project-thumb" style="background: linear-gradient(135deg,#16a34a,#15803d);">
-                <i class="fas fa-heart"></i>
+              <div class="project-thumb">
+                <img src="assets/projeto-6.jpg" alt="sistema de gestão e inventário" loading="lazy">
               </div>
               <div class="project-body">
                 <h3>filantropia</h3>
@@ -763,7 +770,7 @@
               <span>propostas documentadas</span>
             </a>
             <a class="contact-card" href="https://linkedin.com/in/deivisonlsantana" target="_blank" rel="noopener" style="background:#111833; border-color:#1e2a4a;">
-              <i class="fab fa-linkedin" style="color:#c7d2fe;"></i>
+              <i class="fab fa-linkedin" style="color:#9ca3af;"></i>
               <strong>linkedin</strong>
               <span>caminho profissional</span>
             </a>
@@ -797,9 +804,9 @@
           </p>
           <p style="margin-top:10px;">
             parte do ecossistema
-            <a href="https://deivisan.github.io/" target="_blank" rel="noopener" style="color:#88d8f5;">deivi.tech</a>
+            <a href="https://deivi.tech" target="_blank" rel="noopener" style="color:#86efac;">deivi.tech</a>
             e integrado ao
-            <a href="https://deivi.tech" target="_blank" rel="noopener" style="color:#88d8f5;">deivi.tech</a> hub.
+            <a href="https://deivi.tech" target="_blank" rel="noopener" style="color:#86efac;">deivi.tech</a> hub.
           </p>
         </div>
         <div class="footer-socials">
