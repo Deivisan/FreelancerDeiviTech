@@ -1,26 +1,62 @@
-# 📋 Exemplos de Uso
+# Exemplos — o que o site oferece
 
-## 🏪 Landing pages
-between
+Exemplos reais, retirados das seções do `index.html`. Nada aqui é cliente, preço ou case inventado: são as categorias de serviço e os projetos exibidos no site.
 
-Funciona bem para hubs, serviços e conversão direta.
+## Desenvolvimento web
 
-## 🏭 Automação
-business
+- landing pages
+- sites institucionais
+- projetos com dados
+- hospedagem e deploy
 
-Scripts que organizam arquivos, extraem dados ou geram relatórios.
+## Automação
 
-## 🏥 Suporte técnico remoto
-health
+- web scraping
+- relatórios automatizados
+- integração com APIs
+- bots e fluxos locais
 
-Atendimento por WhatsApp, email e acompanhamento pós-entrega.
+## Docker & Caddy
 
-## 🐳 Deploy containerizado
-docker
+- Dockerfile otimizado
+- Compose multi-serviço
+- Caddy + HTTPS
+- CI/CD prático
 
-Stack pronta para Caddy + Docker rodando em VPS ou Pages via estático.
+## Linux & infra
 
-## 📚 Treinamento
-tips-and-updates
+- configuração de servidor
+- backup e restore
+- proxy e domínio
+- suporte técnico remoto
 
-Capacitação prática em Docker, Caddy, Linux e automação.
+## Consultoria tech
+
+- revisão de código
+- escolha de stack
+- migração/melhoria
+- documentação
+
+## Treinamento
+
+- Docker prático
+- Linux para devs
+- scripts rápidos
+- material direto
+
+## Demonstrações gratuitas
+
+O site oferece prova de conceito sem compromisso, nas três frentes abaixo:
+
+- **web** — protótipo funcional de landing page ou sisteminha
+- **automação** — script pequeno com efeito real no fluxo do cliente
+- **deploy** — setup Docker + Caddy rodando antes da próxima reunião
+
+Agendamento pelo WhatsApp: https://wa.me/5575981231019
+
+## Projetos exibidos no site
+
+- **deivitech formatação** — site de serviços com foco em conversão — https://github.com/Deivisan/DeiviTech-Formatacao
+- **hub deivi.tech** — hub central com sites e serviços — https://deivi.tech
+- **github** — repositórios públicos, projetos e experimentos — https://github.com/Deivisan
+- **filantropia** — projetos sociais — https://deivisan.github.io/DeiviTech-Filantropia/

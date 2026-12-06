@@ -1,50 +1,42 @@
-# 🛠️ Stack Tecnológica Completa
+# Stack Tecnológica
 
-## Visão Geral
+## Stack deste site (real)
 
-**Full-Stack** com viés **DevOps e deploy profissional**. A base é próxima do que o site do Deivi.tech já posiciona: Docker, Caddy, Linux, automação e entrega rápida.
+O site é **estático**: um único `index.html`, sem build, sem backend, sem banco de dados.
 
-## 🎨 Frontend
+- **HTML5 + CSS3** — tudo inline no `index.html` (tema escuro, responsivo)
+- **JavaScript** — só rolagem suave para âncoras internas (inline)
+- **CDNs** — Inter via Fontsource, Font Awesome 6.5
+- **Deploy** — GitHub Pages, workflow `.github/workflows/pages.yml`
+- **Analytics** — Cloudflare Web Analytics (beacon no fim do `index.html`)
 
-- Next.js 14 / React 18
-- Tailwind CSS / HTML5 / CSS3
-- TypeScript / JavaScript ES6+
+Não há Next.js, React, TypeScript, Node, Express, PostgreSQL ou Prisma neste repositório. Não há `package.json`, `Dockerfile` nem `dist/`.
 
-Foco: performance, componentes reutilizáveis e deploy estático/semiestático.
+## Tecnologias dos serviços oferecidos
 
-## ⚙️ Backend
+O que o freelancer oferece aos clientes (não confundir com a stack do site):
 
-- Node.js + Express
-- Python para automação
-- Bancos: SQLite, PostgreSQL, Prisma
+- **Desenvolvimento web** — landing pages, sites institucionais, projetos com dados (Next.js / React / Tailwind)
+- **Automação** — Python, scraping, relatórios, bots, integração com APIs
+- **Docker & Caddy** — Dockerfile, Compose multi-serviço, Caddy + HTTPS, CI/CD prático
+- **Linux & infra** — configuração de servidor, backup/restore, proxy e domínio, suporte remoto
+- **Consultoria tech** — revisão de código, escolha de stack, migração/melhoria, documentação
+- **Treinamento** — Docker prático, Linux para devs, scripts rápidos
 
-## 🐳 DevOps & Deploy
-
-- Docker + Docker Compose
-- Caddy como proxy reverso
-- GitHub Actions
-- GitHub Pages
-- Ideais: VPS, Vercel, DigitalOcean
-
-## 🤖 Automação
-
-- Python: scraping, relatórios, bots
-- Node.js: fluxos web, tarefas repetitivas
-
-## 🧰 Infra & Ferramentas
+## Infra & ferramentas
 
 - Linux / Arch / CachyOS
 - Git / GitHub
 - zsh, tmux, Starship, CLI first
 
-## 📦 Projetos
+## Projetos exibidos no site
 
 - Hub `deivi.tech`
 - Site `deivitech formatação`
-- Coleção de automações
-- Mobile/mobile experiments
+- Filantropia DeiviTech
+- Perfil GitHub `Deivisan`
 
-## 🔗 Referências
+## Referências
 
 - Site: https://deivisan.github.io/FreelancerDeiviTech/
 - Hub: https://deivi.tech
